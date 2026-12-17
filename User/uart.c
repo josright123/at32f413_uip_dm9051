@@ -1,3 +1,4 @@
+#include <stdarg.h>
 #include "at32f413.h"
 #include "uart.h"
 
@@ -45,8 +46,30 @@ void hal_uart_at_trans_write_byte(uint8_t byte)
 	usart_data_transmit(PINS_UART, byte);
 }
 
-void hal_uart_at_trans_puts(const char *s)
+void hhal_board_print(const uint8_t *src, uint16_t len)
 {
-	while (*s)
-		hal_uart_at_trans_write_byte((uint8_t)*s++);
+	uint16_t k ;
+	
+	for (k = 0; k < len; k++)
+		hal_uart_at_trans_write_byte((uint8_t)*src++);
+}
+
+void hal_print(const char *format, ...)
+{
+//	while (*s)
+//		hal_uart_at_trans_write_byte((uint8_t)*s++);
+	
+	char at_tmpstr[256];
+	va_list args;
+	uint16_t txlen;
+
+	va_start(args, format);
+	txlen = vsnprintf(at_tmpstr, sizeof(at_tmpstr), format, args);
+	va_end(args);
+
+	if (txlen > sizeof(at_tmpstr) - 1) {
+		txlen = sizeof(at_tmpstr) - 1;
+	}
+
+	hhal_board_print((const uint8_t *)at_tmpstr, txlen);
 }
