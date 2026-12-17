@@ -23,6 +23,8 @@
 #define RTE_DEVICE_STDPERIPHERALS_MISC
 /* ArteryTek::Device:at32f413_firmware_library:spi@2.0.0 */
 #define RTE_DEVICE_STDPERIPHERALS_SPI
+/* ArteryTek::Device:at32f413_firmware_library:usart@2.0.0 */
+#define RTE_DEVICE_STDPERIPHERALS_USART
 
 
 #endif /* RTE_COMPONENTS_H */

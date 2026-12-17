@@ -4,6 +4,7 @@
 #include "uip_arp.h"
 #include "uip_timer.h"
 #include "enc28j60.h"
+#include "uart.h"
 volatile uint32_t sys_ms;
 void system_clock_config(void);
 void SysTick_Handler(void){sys_ms++;}
@@ -13,6 +14,8 @@ int main(void){
  system_clock_config(); /* BSP: set to your HEXT/HICK config, check SPI1 APB2 divider <=20MHz */
  systick_clock_source_config(SYSTICK_CLOCK_SOURCE_AHBCLK_NODIV);
  SysTick_Config(system_core_clock/1000);
+ hal_usart_at_command_trans_init_std(115200,USART_DATA_8BITS,USART_PARITY_NONE,USART_STOP_1_BIT);
+ hal_uart_at_trans_puts("AT32F413_UIP_DM9051\r\n");
  static uint8_t mac[6]={0x00,0x11,0x22,0x33,0x44,0x55};
  enc28j60_init(mac);
  uip_init(); uip_arp_init(); uip_setethaddr((*(struct uip_eth_addr*)mac));
