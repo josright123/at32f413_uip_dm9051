@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <stdarg.h>
 #include "at32f413.h"
 #include "uart.h"
@@ -54,7 +55,7 @@ void hhal_board_print(const uint8_t *src, uint16_t len)
 		hal_uart_at_trans_write_byte((uint8_t)*src++);
 }
 
-void hal_print(const char *format, ...)
+void app_hal_print(const char *format, ...)
 {
 //	while (*s)
 //		hal_uart_at_trans_write_byte((uint8_t)*s++);

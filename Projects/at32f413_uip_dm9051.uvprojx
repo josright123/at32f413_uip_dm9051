@@ -339,7 +339,7 @@
               <MiscControls></MiscControls>
               <Define>AT32F413RCT7,USE_STDPERIPH_DRIVER,AT_START_F413_V1</Define>
               <Undefine></Undefine>
-              <IncludePath>..\User;..\uip</IncludePath>
+              <IncludePath>..\User;..\uip;..\Drivers\dm9051_u2611_r_12_2p\core;..\Drivers\dm9051_u2611_r_12_2p\port;..\Drivers\dm9051_u2611_r_12_2p\port\ahb1_header;..\Drivers\dm9051_u2611_r_12_2p</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -388,6 +388,21 @@
               <FileType>1</FileType>
               <FilePath>..\User\main.c</FilePath>
             </File>
+            <File>
+              <FileName>clock.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\clock.c</FilePath>
+            </File>
+            <File>
+              <FileName>uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\uart.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>driver</GroupName>
+          <Files>
             <File>
               <FileName>enc28j60.c</FileName>
               <FileType>1</FileType>
@@ -445,14 +460,64 @@
               </FileOption>
             </File>
             <File>
-              <FileName>clock.c</FileName>
+              <FileName>dm9051.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\User\clock.c</FilePath>
+              <FilePath>..\Drivers\dm9051_u2611_r_12_2p\core\dm9051.c</FilePath>
             </File>
             <File>
-              <FileName>uart.c</FileName>
+              <FileName>hal.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\User\uart.c</FilePath>
+              <FilePath>..\Drivers\dm9051_u2611_r_12_2p\port\common\hal.c</FilePath>
+            </File>
+            <File>
+              <FileName>hhal_f413_rst8.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\dm9051_u2611_r_12_2p\port\ahb1\hhal_f413_rst8.c</FilePath>
+            </File>
+            <File>
+              <FileName>hhal_f413_spi1.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\dm9051_u2611_r_12_2p\port\ahb1\hhal_f413_spi1.c</FilePath>
+            </File>
+            <File>
+              <FileName>hhal_f413_int7.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\dm9051_u2611_r_12_2p\port\ahb1\hhal_f413_int7.c</FilePath>
+            </File>
+            <File>
+              <FileName>dm9051_init.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\dm9051_u2611_r_12_2p\core\dm9051_init.c</FilePath>
+            </File>
+            <File>
+              <FileName>dm9051_bus.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\dm9051_u2611_r_12_2p\core\dm9051_bus.c</FilePath>
+            </File>
+            <File>
+              <FileName>dm9051_rx.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\dm9051_u2611_r_12_2p\core\dm9051_rx.c</FilePath>
+            </File>
+            <File>
+              <FileName>dm9051_phc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\dm9051_u2611_r_12_2p\core\dm9051_phc.c</FilePath>
+            </File>
+            <File>
+              <FileName>dm9051_config.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\dm9051_u2611_r_12_2p\core\dm9051_config.c</FilePath>
+            </File>
+            <File>
+              <FileName>at32f413_exint.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Libraries\Libraries_f413\drivers\src\at32f413_exint.c</FilePath>
+            </File>
+            <File>
+              <FileName>hhal_sw_delay.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Drivers\dm9051_u2611_r_12_2p\port\software_delay\hhal_sw_delay.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -605,5 +670,14 @@
       </file>
     </files>
   </RTE>
+
+  <LayerInfo>
+    <Layers>
+      <Layer>
+        <LayName>at32f413_uip_dm9051</LayName>
+        <LayPrjMark>1</LayPrjMark>
+      </Layer>
+    </Layers>
+  </LayerInfo>
 
 </Project>
