@@ -393,6 +393,11 @@
               <FileType>1</FileType>
               <FilePath>..\User\enc28j60.c</FilePath>
             </File>
+            <File>
+              <FileName>clock.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\clock.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -415,14 +420,120 @@
             </File>
           </Files>
         </Group>
+        <Group>
+          <GroupName>::CMSIS</GroupName>
+        </Group>
+        <Group>
+          <GroupName>::Device</GroupName>
+        </Group>
       </Groups>
     </Target>
   </Targets>
 
   <RTE>
     <apis/>
-    <components/>
-    <files/>
+    <components>
+      <component Cclass="CMSIS" Cgroup="CORE" Cvendor="ARM" Cversion="5.0.2" condition="ARMv6_7_8-M Device">
+        <package name="CMSIS" vendor="ARM" version="5.1.0"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </component>
+      <component Cclass="Device" Cgroup="Startup" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413">
+        <package name="AT32F413_DFP" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </component>
+      <component Cclass="Device" Cgroup="at32f413_conf" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413 CMSIS">
+        <package name="AT32F413_DFP" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </component>
+      <component Cclass="Device" Cgroup="at32f413_firmware_library" Csub="crm" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413 STDPERIPHERALS MISC">
+        <package name="AT32F413_DFP" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </component>
+      <component Cclass="Device" Cgroup="at32f413_firmware_library" Csub="gpio" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413 STDPERIPHERALS CRM">
+        <package name="AT32F413_DFP" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </component>
+      <component Cclass="Device" Cgroup="at32f413_firmware_library" Csub="misc" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413 CMSIS">
+        <package name="AT32F413_DFP" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </component>
+      <component Cclass="Device" Cgroup="at32f413_firmware_library" Csub="spi" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413 STDPERIPHERALS CRM">
+        <package name="AT32F413_DFP" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </component>
+    </components>
+    <files>
+      <file attr="config" category="header" name="Device\Include\at32f413_conf.h" version="2.0.0">
+        <instance index="0">RTE\Device\-AT32F413RCT7\at32f413_conf.h</instance>
+        <component Cclass="Device" Cgroup="at32f413_conf" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413 CMSIS"/>
+        <package name="AT32F413_DFP" schemaVersion="1.2" url="" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\at32f413_crm.c" version="2.0.0">
+        <instance index="0">RTE\Device\-AT32F413RCT7\at32f413_crm.c</instance>
+        <component Cclass="Device" Cgroup="at32f413_firmware_library" Csub="crm" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413 STDPERIPHERALS MISC"/>
+        <package name="AT32F413_DFP" schemaVersion="1.2" url="" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\at32f413_gpio.c" version="2.0.0">
+        <instance index="0">RTE\Device\-AT32F413RCT7\at32f413_gpio.c</instance>
+        <component Cclass="Device" Cgroup="at32f413_firmware_library" Csub="gpio" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413 STDPERIPHERALS CRM"/>
+        <package name="AT32F413_DFP" schemaVersion="1.2" url="" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\at32f413_misc.c" version="2.0.0">
+        <instance index="0">RTE\Device\-AT32F413RCT7\at32f413_misc.c</instance>
+        <component Cclass="Device" Cgroup="at32f413_firmware_library" Csub="misc" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413 CMSIS"/>
+        <package name="AT32F413_DFP" schemaVersion="1.2" url="" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </file>
+      <file attr="config" category="source" name="Device\Firmware\Peripherals\src\at32f413_spi.c" version="2.0.0">
+        <instance index="0">RTE\Device\-AT32F413RCT7\at32f413_spi.c</instance>
+        <component Cclass="Device" Cgroup="at32f413_firmware_library" Csub="spi" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413 STDPERIPHERALS CRM"/>
+        <package name="AT32F413_DFP" schemaVersion="1.2" url="" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </file>
+      <file attr="config" category="source" condition="AT32F413xx ARMCC" name="Device\Source\ARM\startup_at32f413.s" version="2.0.0">
+        <instance index="0">RTE\Device\-AT32F413RCT7\startup_at32f413.s</instance>
+        <component Cclass="Device" Cgroup="Startup" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413"/>
+        <package name="AT32F413_DFP" schemaVersion="1.2" url="" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </file>
+      <file attr="config" category="source" name="Device\Source\system_at32f413.c" version="2.0.0">
+        <instance index="0">RTE\Device\-AT32F413RCT7\system_at32f413.c</instance>
+        <component Cclass="Device" Cgroup="Startup" Cvendor="ArteryTek" Cversion="2.0.0" condition="AT32F413"/>
+        <package name="AT32F413_DFP" schemaVersion="1.2" url="" vendor="ArteryTek" version="2.1.7"/>
+        <targetInfos>
+          <targetInfo name="at32f413_uip_dm9051"/>
+        </targetInfos>
+      </file>
+    </files>
   </RTE>
 
 </Project>

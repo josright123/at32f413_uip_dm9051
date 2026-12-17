@@ -68,9 +68,6 @@ void enc28j60_spi_init(void){
  gpio_init_type g; gpio_default_para_init(&g);
  g.gpio_pins=GPIO_PINS_5|GPIO_PINS_6|GPIO_PINS_7; g.gpio_mode=GPIO_MODE_MUX; g.gpio_out_type=GPIO_OUTPUT_PUSH_PULL; g.gpio_drive_strength=GPIO_DRIVE_STRENGTH_STRONGER; g.gpio_pull=GPIO_PULL_NONE; gpio_init(GPIOA,&g);
  /* TODO check datasheet AF table: SPI1 on PA5/6/7 */
- gpio_pin_mux_config(GPIOA,GPIO_PINS_SOURCE5,GPIO_MUX_5);
- gpio_pin_mux_config(GPIOA,GPIO_PINS_SOURCE6,GPIO_MUX_5);
- gpio_pin_mux_config(GPIOA,GPIO_PINS_SOURCE7,GPIO_MUX_5);
  g.gpio_pins=GPIO_PINS_4; g.gpio_mode=GPIO_MODE_OUTPUT; gpio_init(GPIOA,&g); CS_H();
  spi_init_type s; spi_default_para_init(&s);
  s.transmission_mode=SPI_TRANSMIT_FULL_DUPLEX; s.master_slave_mode=SPI_MODE_MASTER; s.mclk_freq_division=SPI_MCLK_DIV_4; /* APB2/4 <=20MHz check your clock tree */
